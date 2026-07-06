@@ -43,7 +43,7 @@ with mp_hands.Hands(min_detection_confidence=0.7, min_tracking_confidence=0.7) a
                 prediction = model.predict([features])[0]
 
                 # Label on clean frame, not landmark frame
-                cv.putText(clean_frame, f'Gesture: {prediction}', (10, 60),
+                cv.putText(clean_frame, prediction, (10, 60),
                            cv.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)
 
         cv.imshow("Landmarks", frame)

@@ -13,7 +13,13 @@ cv.resizeWindow("Collect Data", 960, 540)
 gestures = {
     'h': 'hello',
     's': 'stop',
-    'g': 'good'
+    'g': 'good',
+    'm': 'my',
+    'n': 'name',
+    'i': 'is',
+    'a': 'alex',
+    'p': 'peace',
+    'o': 'out'
 }
 
 # Create CSV file if it doesn't exist
@@ -44,8 +50,10 @@ with mp_hands.Hands(min_detection_confidence=0.7, min_tracking_confidence=0.7) a
         results = hands.process(rgb)
 
         # Instructions on screen
-        cv.putText(frame, "H=hello  S=stop  G=good  Q=quit", (10, 40),
-                   cv.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 0), 2)
+        cv.putText(frame, "H=Hello M=my N=name I=is A=Alex P=peace O=out", (10, 40),
+           cv.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
+        cv.putText(frame, "Q=quit", (10, 70),
+           cv.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
 
         if results.multi_hand_landmarks:
             for hand_landmarks in results.multi_hand_landmarks:
@@ -58,7 +66,7 @@ with mp_hands.Hands(min_detection_confidence=0.7, min_tracking_confidence=0.7) a
         if key == ord('q'):
             break
 
-        if key in [ord('h'), ord('s'), ord('g')]:
+        if key in [ord('h'), ord('m'), ord('n'), ord('i'), ord('a'), ord('p'), ord('o')]:
             if results.multi_hand_landmarks:
                 gesture_label = gestures[chr(key)]
                 features = extract_landmarks(results.multi_hand_landmarks[0])
